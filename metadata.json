@@ -1,0 +1,6 @@
+{
+  "name": "SizeMatch - Universal Fit & Brand Sizing",
+  "description": "Enter your body measurements once in cm and instantly discover your true size across Zara, H&M, Uniqlo, and Nike, with side-by-side brand comparisons.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

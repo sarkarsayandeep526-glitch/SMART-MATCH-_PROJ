@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores a user's calibrated 6-zone 2D body measurements, anatomical frame, favorite brands, and active comparison selections.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the user.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "gender": {
+          "type": "string",
+          "description": "Anatomical sizing frame (male or female).",
+          "enum": ["male", "female"],
+          "minLength": 4,
+          "maxLength": 10
+        },
+        "chest": {
+          "type": "number",
+          "description": "Chest or Bust circumference in centimeters (50 to 180)."
+        },
+        "waist": {
+          "type": "number",
+          "description": "Natural waist circumference in centimeters (40 to 170)."
+        },
+        "hips": {
+          "type": "number",
+          "description": "Hips and seat circumference in centimeters (50 to 180)."
+        },
+        "arm": {
+          "type": "number",
+          "description": "Arm sleeve length in centimeters (35 to 110)."
+        },
+        "inseam": {
+          "type": "number",
+          "description": "Inside leg inseam in centimeters (45 to 125)."
+        },
+        "foot": {
+          "type": "number",
+          "description": "Foot length in centimeters (15 to 40)."
+        },
+        "favoriteBrands": {
+          "type": "array",
+          "description": "List of starred brand IDs (up to 50).",
+          "maxLength": 50
+        },
+        "selectedBrand": {
+          "type": "string",
+          "description": "Currently selected brand ID.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "compareBrandA": {
+          "type": "string",
+          "description": "Primary brand ID in comparison matrix.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "compareBrandB": {
+          "type": "string",
+          "description": "Secondary brand ID in comparison matrix.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "gender",
+        "chest",
+        "waist",
+        "hips",
+        "arm",
+        "inseam",
+        "foot",
+        "favoriteBrands",
+        "selectedBrand",
+        "compareBrandA",
+        "compareBrandB",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomBrand": {
+      "title": "CustomBrand",
+      "description": "Stores a user's live-fetched or custom-calibrated brand entry and its 5-category size charts.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Normalized brand identifier matching the document ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the user who saved this custom brand.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Official display name of the brand.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "origin": {
+          "type": "string",
+          "description": "Country or city of origin.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "logoText": {
+          "type": "string",
+          "description": "Monogram text used in the vector crest.",
+          "minLength": 1,
+          "maxLength": 12
+        },
+        "logoClass": {
+          "type": "string",
+          "description": "Medallion CSS theme class.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "Optional live-fetched logo URL.",
+          "maxLength": 500
+        },
+        "domain": {
+          "type": "string",
+          "description": "Optional corporate domain.",
+          "maxLength": 120
+        },
+        "fitProfile": {
+          "type": "string",
+          "description": "Summary of the brand's pattern block and fit.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "description": "Editorial summary of the brand's sizing characteristics.",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "charts": {
+          "type": "object",
+          "description": "Native map containing shirts, pants, jackets, shoes, and socks size arrays."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the custom brand was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the custom brand was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "origin",
+        "logoText",
+        "logoClass",
+        "logoUrl",
+        "domain",
+        "fitProfile",
+        "description",
+        "charts",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user sizing profile containing 6-zone anatomical measurements, gender frame, and favorite brand IDs."
+    },
+    "/users/{userId}/customBrands/{brandId}": {
+      "schema": {
+        "$ref": "#/entities/CustomBrand"
+      },
+      "description": "User-owned subcollection of live-fetched or enriched brand sizing charts."
+    }
+  }
+}
